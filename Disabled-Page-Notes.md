@@ -107,3 +107,74 @@ Return
 Return
 
 ```
+
+##### Test
+```
+; Disable all shortcuts
+; (GroupAdd Lines are also included in MyAHK-Build.ahk, duplicates are ignored)
+; GroupAdd, DisabledWindows, ahk_exe Overwatch.exe
+; GroupAdd, DisabledWindows, ahk_exe notepad.exe ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; global ahk_disabled := 0
+
+
+; ; OnWin("Active", ["ahk_exe Overwatch.exe", "ahk_exe notepad.exe"], Func("DisabledWindowsActive"))
+; OnWin("Active", "ahk_exe notepad.exe", Func("DisabledWindowsActive"))
+; ; MsgBox "Disabled Window"
+
+; DisabledWindowsActive(this) {
+; 	s:=this.event
+; 	msgbox,%s%
+; 	Exit
+; }
+
+; OnWin("Exist","Notepad",Func("Callback_Event"))
+
+; Callback_Event(this){
+;     ;Do stuff
+;     s:=this.event
+;     msgbox,%s%
+;     Exit
+; }
+
+
+; SetTimer DisabledWindowsTimer
+; return
+
+; DisabledWindowsTimer:
+
+
+; Run, notepad.exe
+; WinWaitActive, Untitled - Notepad, , 2
+; if ErrorLevel
+; {
+;     MsgBox, WinWait timed out.
+;     return
+; }
+; else
+;     WinMinimize  ; minimize the window found by WinWaitActive.
+
+; Disable hotkeys in DisableWindows group
+; Only when not explicitly paused
+; WinWaitActive ahk_group DisabledWindows 0
+; if ErrorLevel {
+; 	; If (ahk_disabled = 0)
+; 	; {
+; 		Suspend On ; suspend hotkeys
+; 		Pause On
+; 	; } Else {
+; 		msgbox "the other"
+; 	; }
+; } else
+; 	msgbox "In here"
+
+; #IfWinNotActive ahk_group DisabledWindows
+; 	msgbox "In here 2"
+; 	If (ahk_disabled = 0)
+; 	{
+; 		Suspend Off ; restore hotkeys
+; 		Pause Off
+; 	} else {
+; 		msgbox "the other 2"
+; 	}
+; #IfWinNotActive
+```
